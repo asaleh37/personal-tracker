@@ -43,6 +43,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  overflow-wrap: anywhere;
 }
 
 a { color: inherit; }
@@ -111,6 +112,7 @@ h2 { margin: 0 0 0.75rem; font-size: 1.1rem; }
   border-radius: 12px;
   padding: 1.25rem;
   margin-bottom: 1.25rem;
+  min-width: 0;
 }
 
 .grid-cards {
@@ -127,6 +129,7 @@ h2 { margin: 0 0 0.75rem; font-size: 1.1rem; }
   grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 1.25rem;
 }
+.two-col > *, .grid-cards > * { min-width: 0; }
 
 .income { color: var(--income); }
 .expense { color: var(--expense); }
@@ -139,7 +142,7 @@ form.form {
   gap: 0.75rem;
   align-items: end;
 }
-label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.85rem; color: var(--muted); }
+label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.85rem; color: var(--muted); min-width: 0; }
 input, select {
   padding: 0.5rem 0.6rem;
   border: 1px solid var(--border);
@@ -147,7 +150,9 @@ input, select {
   background: var(--bg);
   color: var(--text);
   font: inherit;
+  max-width: 100%;
 }
+form.form label > input, form.form label > select { width: 100%; min-width: 0; }
 
 button {
   padding: 0.5rem 0.9rem;
@@ -193,6 +198,7 @@ td.actions button { margin-left: 0.3rem; }
 
 .toolbar { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-bottom: 1rem; }
 .toolbar .spacer { flex: 1; }
+.toolbar > * { min-width: 0; }
 
 .login {
   min-height: 100vh;
@@ -215,8 +221,13 @@ td.actions button { margin-left: 0.3rem; }
   h1 { font-size: 1.3rem; }
   .card { padding: 1rem; }
   .grid-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .stat .value { font-size: 1.2rem; }
+  .nested { margin-left: 0.5rem; padding-left: 0.5rem; }
   .toolbar > * { max-width: 100%; }
+  .topbar-actions .active-month input { width: 7rem; }
 
-  table { display: block; overflow-x: auto; white-space: nowrap; }
+  table { display: block; overflow-x: auto; }
+  th, td { overflow-wrap: anywhere; }
+  td.num, th.num, td.actions { white-space: nowrap; }
   .login { padding: 1rem; }
 }
