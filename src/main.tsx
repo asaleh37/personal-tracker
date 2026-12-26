@@ -21,7 +21,7 @@ createRoot(document.getElementById('root')!).render(
         <ThemeProvider>
           <AuthProvider>
             <ActiveMonthProvider>
-              <BrowserRouter>
+              <BrowserRouter basename={import.meta.env.BASE_URL}>
                 <App />
               </BrowserRouter>
             </ActiveMonthProvider>
