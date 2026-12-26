@@ -93,11 +93,11 @@ export default function RecurringPage() {
                 <tbody>
                   {group.items.map(({ rowNumber, data: r }) => (
                     <tr key={rowNumber}>
-                      <td>{r.name}</td>
-                      <td>{r.type}</td>
-                      <td>{r.dayOfMonth}</td>
-                      <td>{accountName(r.accountId)}</td>
-                      <td className={`num ${r.type === 'income' ? 'income' : 'expense'}`}>{money(r.amount, currencyOf(r.accountId), config.locale)}</td>
+                      <td data-label="Name">{r.name}</td>
+                                            <td data-label="Type">{r.type}</td>
+                                            <td data-label="Day">{r.dayOfMonth}</td>
+                                            <td data-label="Account">{accountName(r.accountId)}</td>
+                                            <td data-label="Amount" className={`num ${r.type === 'income' ? 'income' : 'expense'}`}>{money(r.amount, currencyOf(r.accountId), config.locale)}</td>
                       <td className="actions">
                         <button className="ghost small" onClick={() => setEditing({ rowNumber, data: r })}>Edit</button>
                         <button

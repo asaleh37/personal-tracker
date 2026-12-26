@@ -136,8 +136,8 @@ export default function DashboardPage() {
           <tbody>
             {g.items.map(({ account, balance }) => (
               <tr key={account.id}>
-                <td>{account.name}<div className="muted">{account.type}</div></td>
-                <td className="num">{fmtIn(balance, g.currency)}</td>
+                <td data-label="Account">{account.name}<div className="muted">{account.type}</div></td>
+                                <td data-label="Balance" className="num">{fmtIn(balance, g.currency)}</td>
               </tr>
             ))}
           </tbody>
@@ -246,8 +246,8 @@ export default function DashboardPage() {
               <tbody>
                 {goldRows.map((g) => (
                   <tr key={g.key || 'unassigned'}>
-                    <td>{g.label}</td>
-                    <td className="num">{fmt(g.value)}</td>
+                    <td data-label="Gold">{g.label}</td>
+                                        <td data-label="Value" className="num">{fmt(g.value)}</td>
                   </tr>
                 ))}
               </tbody>

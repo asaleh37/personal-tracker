@@ -53,8 +53,8 @@ function PriceRow({ karat, row }: { karat: string; row?: Row<GoldPrice> }) {
 
   return (
     <tr>
-      <td>{karat}K</td>
-      <td>
+      <td data-label="Karat">{karat}K</td>
+            <td data-label="Price per gram (EGP)">
         <form onSubmit={submit} style={{ display: 'flex', gap: '0.5rem', justifyContent: 'flex-end', flexWrap: 'wrap' }}>
           <input
             type="number"

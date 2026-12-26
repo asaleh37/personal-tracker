@@ -53,10 +53,10 @@ export default function CategoriesPage() {
             <tbody>
               {categoriesQ.data.map(({ rowNumber, data: c }) => (
                 <tr key={rowNumber}>
-                  <td>{c.name}</td>
-                  <td>{c.type === 'income' ? 'Income' : 'Expense'}</td>
-                  <td className="num">{c.monthlyBudget > 0 ? fmt(c.monthlyBudget) : '—'}</td>
-                  <td className="num">{c.type === 'expense' ? fmt(spent.get(c.id) ?? 0) : '—'}</td>
+                  <td data-label="Name">{c.name}</td>
+                  <td data-label="Type">{c.type === 'income' ? 'Income' : 'Expense'}</td>
+                                    <td data-label="Monthly budget" className="num">{c.monthlyBudget > 0 ? fmt(c.monthlyBudget) : '—'}</td>
+                                    <td data-label="Spent this month" className="num">{c.type === 'expense' ? fmt(spent.get(c.id) ?? 0) : '—'}</td>
                   <td className="actions">
                     <button className="ghost small" onClick={() => setEditing({ rowNumber, data: c })}>Edit</button>
                     <button

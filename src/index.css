@@ -220,14 +220,41 @@ td.actions button { margin-left: 0.3rem; }
   main { padding: 1rem; }
   h1 { font-size: 1.3rem; }
   .card { padding: 1rem; }
-  .grid-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .grid-cards { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
   .stat .value { font-size: 1.2rem; }
   .nested { margin-left: 0.5rem; padding-left: 0.5rem; }
   .toolbar > * { max-width: 100%; }
   .topbar-actions .active-month input { width: 7rem; }
 
   table { display: block; overflow-x: auto; }
-  th, td { overflow-wrap: anywhere; }
+  thead { display: none; }
+  tbody { display: block; }
+  tr {
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.4rem 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: 0.3rem 0;
+    border-bottom: none;
+    text-align: right;
+  }
+  td[data-label]::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    color: var(--muted);
+    font-size: 0.8rem;
+    text-align: left;
+  }
+  td.actions { justify-content: flex-end; }
   td.num, th.num, td.actions { white-space: nowrap; }
+  th, td { overflow-wrap: anywhere; }
   .login { padding: 1rem; }
 }

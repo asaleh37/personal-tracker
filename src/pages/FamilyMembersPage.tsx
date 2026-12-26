@@ -43,8 +43,8 @@ export default function FamilyMembersPage() {
             <tbody>
               {rows.map((row) => (
                 <tr key={row.rowNumber}>
-                  <td>{row.data.name}</td>
-                  <td className="muted">{row.data.note}</td>
+                  <td data-label="Name">{row.data.name}</td>
+                                    <td data-label="Note" className="muted">{row.data.note}</td>
                   <td className="actions">
                     <button className="ghost small" onClick={() => setEditing(row)}>Edit</button>
                     <button

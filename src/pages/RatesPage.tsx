@@ -49,8 +49,8 @@ export default function RatesPage() {
             <tbody>
               {rows.map(({ rowNumber, data: r }) => (
                 <tr key={rowNumber}>
-                  <td>{r.currency}</td>
-                  <td className="num">{r.rateToEGP}</td>
+                  <td data-label="Currency">{r.currency}</td>
+                                    <td data-label="1 unit = EGP" className="num">{r.rateToEGP}</td>
                   <td className="actions">
                     <button className="ghost small" onClick={() => setEditing({ rowNumber, data: r })}>Edit</button>
                     <button

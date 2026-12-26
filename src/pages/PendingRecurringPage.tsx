@@ -124,10 +124,10 @@ export default function PendingRecurringPage() {
                 const t = paidBy.get(r.id)!;
                 return (
                   <tr key={r.id}>
-                    <td>{r.name}</td>
-                    <td>{t.date}</td>
-                    <td>{accountName(t.accountId)}</td>
-                    <td className="num">{money(t.amount, t.currency || BASE_CURRENCY, config.locale)}</td>
+                    <td data-label="Name">{r.name}</td>
+                                        <td data-label="Date">{t.date}</td>
+                                        <td data-label="Account">{accountName(t.accountId)}</td>
+                                        <td data-label="Amount" className="num">{money(t.amount, t.currency || BASE_CURRENCY, config.locale)}</td>
                   </tr>
                 );
               })}

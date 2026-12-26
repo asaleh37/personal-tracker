@@ -65,11 +65,11 @@ export default function AccountsPage() {
                 const fmt = (n: number) => money(n, a.currency, 'en-EG');
                 return (
                   <tr key={rowNumber}>
-                    <td>{a.name}</td>
-                    <td>{ACCOUNT_TYPES.find((t) => t.value === a.type)?.label}</td>
-                    <td>{a.currency}</td>
-                    <td className="num">{fmt(balance)}</td>
-                    <td style={{ minWidth: 140 }}>
+                    <td data-label="Name">{a.name}</td>
+                                        <td data-label="Type">{ACCOUNT_TYPES.find((t) => t.value === a.type)?.label}</td>
+                                        <td data-label="Currency">{a.currency}</td>
+                                        <td data-label="Balance" className="num">{fmt(balance)}</td>
+                                        <td data-label="Savings goal" style={{ minWidth: 140 }}>
                       {pct === null ? <span className="muted">—</span> : (
                         <>
                           <div className="muted">{fmt(balance)} / {fmt(a.goal ?? 0)}</div>

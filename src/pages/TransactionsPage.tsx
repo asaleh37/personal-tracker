@@ -226,22 +226,22 @@ export default function TransactionsPage() {
                                   const currency = t.currency || BASE_CURRENCY;
                                   return (
                                     <tr key={rowNumber}>
-                                      <td>{t.date}</td>
-                                      <td>
+                                      <td data-label="Date">{t.date}</td>
+                                                                            <td data-label="Account">
                                         {t.type === 'transfer'
                                           ? `${accountName(t.accountId)} → ${accountName(t.toAccountId)}`
                                           : accountName(t.accountId)}
                                       </td>
-                                      <td>{t.type === 'transfer' ? 'Transfer' : categoryName(t.categoryId)}</td>
-                                      <td className="muted">{t.note}</td>
-                                      <td className={`num ${t.type === 'income' ? 'income' : t.type === 'expense' ? 'expense' : ''}`}>
+                                                                            <td data-label="Category">{t.type === 'transfer' ? 'Transfer' : categoryName(t.categoryId)}</td>
+                                                                            <td data-label="Note" className="muted">{t.note}</td>
+                                                                            <td data-label="Amount" className={`num ${t.type === 'income' ? 'income' : t.type === 'expense' ? 'expense' : ''}`}>
                                         {t.type === 'income' ? '+' : t.type === 'expense' ? '−' : '⇄ '}
                                         {money(t.amount, currency, 'en-EG')}
                                         {t.type === 'transfer' && t.toAmount && accountCurrency(t.toAccountId) !== currency
                                           ? ` → ${money(t.toAmount, accountCurrency(t.toAccountId), 'en-EG')}`
                                           : ''}
                                       </td>
-                                      <td className="num muted">
+                                      <td data-label="≈ EGP" className="num muted">
                                         {currency === BASE_CURRENCY ? '—' : money(egpOf(t), BASE_CURRENCY, 'en-EG')}
                                       </td>
                                       <td className="actions">

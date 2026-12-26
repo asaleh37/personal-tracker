@@ -121,11 +121,11 @@ export default function GoldHoldingsPage() {
                       const current = pricePerGram.get(h.karat);
                       return (
                         <tr key={row.rowNumber}>
-                          <td>{h.karat}K</td>
-                          <td className="num">{h.weightGrams}</td>
-                          <td className="num">{h.purchasePricePerGram ? fmt(h.purchasePricePerGram) : '—'}</td>
-                          <td className="num">{current ? fmt(current) : <span className="muted">not set</span>}</td>
-                          <td className="num">{current ? fmt(valueOf(h)) : '—'}</td>
+                          <td data-label="Karat">{h.karat}K</td>
+                                                    <td data-label="Weight (g)" className="num">{h.weightGrams}</td>
+                                                    <td data-label="Paid / g" className="num">{h.purchasePricePerGram ? fmt(h.purchasePricePerGram) : '—'}</td>
+                                                    <td data-label="Current / g" className="num">{current ? fmt(current) : <span className="muted">not set</span>}</td>
+                                                    <td data-label="Current value (EGP)" className="num">{current ? fmt(valueOf(h)) : '—'}</td>
                           <td className="actions">
                             <button className="ghost small" onClick={() => setEditing(row)}>Edit</button>
                             <button
