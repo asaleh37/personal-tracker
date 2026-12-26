@@ -10,7 +10,7 @@ export default function LoginPage() {
   return (
     <div className="login">
       <div className="card">
-          <img src={theme === 'dark' ? '/dark_logo.png' : '/light_logo.png'} alt="Personal Tracker logo" />
+          <img src={`${import.meta.env.BASE_URL}${theme === 'dark' ? 'dark_logo.png' : 'light_logo.png'}`} alt="Personal Tracker logo" />
         <h1>Personal Tracker</h1>
         <p className="muted">Your data stays in your own Google Sheet.</p>
         {configured ? (

@@ -49,7 +49,7 @@ export default function App() {
           ☰
         </button>
         <NavLink to="/" className="brand" aria-label="Dashboard">
-          <img src={theme === 'dark' ? '/dark_logo.png' : '/light_logo.png'} alt="Personal Tracker logo" />
+          <img src={`${import.meta.env.BASE_URL}${theme === 'dark' ? 'dark_logo.png' : 'light_logo.png'}`} alt="Personal Tracker logo" />
         </NavLink>
         <div className="topbar-actions">
           <label className="active-month" title="New transactions are logged under this month">
