@@ -1,5 +1,6 @@
 import type { z } from 'zod';
 import { config } from '../config';
+import { notifyUnauthorized } from '../auth/sessionEvents';
 
 const API = 'https://sheets.googleapis.com/v4/spreadsheets';
 
@@ -34,6 +35,7 @@ async function api<T>(token: string, path: string, init?: RequestInit): Promise<
       await new Promise((r) => setTimeout(r, 500 * 2 ** attempt));
       continue;
     }
+    if (res.status === 401) notifyUnauthorized();
     if (!res.ok) throw new Error(`Google Sheets error ${res.status}: ${await res.text()}`);
     return res.json() as Promise<T>;
   }
